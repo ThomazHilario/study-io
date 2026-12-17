@@ -1,3 +1,3 @@
 export * from "./Drag";
-export * from "./Dialog";
+export * from "../UI/Dialog";
 export * from "./Button";
