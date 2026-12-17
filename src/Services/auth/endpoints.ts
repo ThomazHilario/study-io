@@ -28,15 +28,19 @@ export const loginUser = async ({
 };
 
 export const getDataUser = async (): Promise<GetDataUserResponse> => {
-  const token = getLocalStorage("token") || "";
+  try {
+    const token = getLocalStorage("token") || "";
 
-  const response = await Axios.get("/auth/getData", {
-    headers: {
-      authorization: `Bearer ${token}`,
-    },
-  });
+    const response = await Axios.get("/auth/getData", {
+      headers: {
+        authorization: `Bearer ${token}`,
+      },
+    });
 
-  return response.data;
+    return response.data;
+  } catch (e) {
+    return false;
+  }
 };
 
 export const verifyTokenUser = async (): Promise<boolean> => {
